@@ -1,0 +1,31 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  font-size: 3rem;
+  margin: auto;
+  max-width: 800px;
+  margin-top: 20px;
+}
+
+.logo .MuiSvgIcon-root {
+  font-size: 40px;
+  color: white;
+}
+
+.sidebarItems .MuiListItemButton-root .MuiSvgIcon-root {
+  color: white;
+}
+
+.sidebarItems .MuiListItemButton-root {
+  border-radius: 25px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.sidebarItems .MuiListItemButton-root:hover,
+.sidebarItems .MuiListItemButton-root.active {
+  background-color: #73c044;
+  font-size: 18px;
+}

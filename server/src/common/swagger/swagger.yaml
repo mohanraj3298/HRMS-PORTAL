@@ -1,0 +1,1131 @@
+openapi: 3.0.0
+info:
+  title: HRMS Portal API
+  description: This API provides access to all services.
+  version: 0.1.9
+servers:
+  - url: http://localhost:2024
+    description: Production server
+
+tags:
+  - name: MetadataStaticCollection
+  - name: Employees
+  - name: Projects
+  - name: Tasks
+  - name: LeaveTypes
+  - name: Leaves
+  - name: Holidays
+  - name: AttendanceRecords
+  - name: Documents
+  - name: Sprints
+
+paths:
+  /metadatacollections:
+    get:
+      summary: List all the MetadataStaticCollections.
+      operationId: getCollectionsService
+      tags:
+        - MetadataStaticCollection
+      responses:
+        "200":
+          description: Listed MetadataStaticCollections Successfully.
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new MetadataStaticCollection.
+      operationId: createCollectionsService
+      tags:
+        - MetadataStaticCollection
+      requestBody:
+        description: Add new MetadataStaticCollection details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MetaDataCollections"
+      responses:
+        "201":
+          description: MetadataStaticCollection Created Successfully
+        "400":
+          description: Invalid input
+        "409":
+          description: Conflict - Resource already exists.
+  /metadatacollections/{collectionName}:
+    get:
+      summary: Get MetadataStaticCollections by name.
+      operationId: getCollectionByNameService
+      tags:
+        - MetadataStaticCollection
+      parameters:
+        - $ref: "#/components/parameters/MetaDataCollectionName"
+      responses:
+        "200":
+          description: Listed MetadataStaticCollection Successfully
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    put:
+      summary: Update MetadataStaticCollections by name.
+      operationId: updateCollectionsService
+      tags:
+        - MetadataStaticCollection
+      parameters:
+        - $ref: "#/components/parameters/MetaDataCollectionName"
+      requestBody:
+        description: make changes in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MetaDataCollections"
+      responses:
+        "200":
+          description: Updated  Successfully.
+        "400":
+          description: Invalid input or missing required fields.
+        "404":
+          description: Not Found
+    delete:
+      summary: Delete a MetadataStaticCollection by name.
+      operationId: deleteCollectionsService
+      tags:
+        - MetadataStaticCollection
+      parameters:
+        - $ref: "#/components/parameters/MetaDataCollectionName"
+      responses:
+        "200":
+          description: Deleted  Successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+  /employees:
+    get:
+      summary: List all the employees.
+      operationId: getEmployeesService
+      tags:
+        - Employees
+      responses:
+        "200":
+          description: listed the all employees successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new Employee.
+      operationId: createEmployeesService
+      tags:
+        - Employees
+      requestBody:
+        description: Add new Employees details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Employees"
+      responses:
+        "201":
+          description: Employee Created Successfully
+        "400":
+          description: Invalid input
+  /employees/{empId}:
+    get:
+      summary: Get Employee by Id.
+      operationId: getEmployeeByIdService
+      tags:
+        - Employees
+      parameters:
+        - $ref: "#/components/parameters/EmployeeId"
+      responses:
+        "200":
+          description: Listed the Employee successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: EmployeeId not found
+    put:
+      summary: Update Employee by Id.
+      operationId: updateEmployeeService
+      tags:
+        - Employees
+      parameters:
+        - $ref: "#/components/parameters/EmployeeId"
+      requestBody:
+        description: Employee update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Employees"
+      responses:
+        "200":
+          description: Employee updated  successfully.
+        "404":
+          description: EmployeeId not found
+    delete:
+      summary: Delete a Employee by Id.
+      operationId: deleteEmployeeService
+      tags:
+        - Employees
+      parameters:
+        - $ref: "#/components/parameters/EmployeeId"
+      responses:
+        "200":
+          description: Employee deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: EmployeeId not found
+  /projects:
+    get:
+      summary: List all the projects.
+      operationId: getAllProjectsService
+      tags:
+        - Projects
+      responses:
+        "200":
+          description: listed the all projects successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new project.
+      operationId: createProjectService
+      tags:
+        - Projects
+      requestBody:
+        description: Add new Projects details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Projects"
+      responses:
+        "201":
+          description: Project created successfully
+        "400":
+          description: Invalid input
+  /projects/{projectId}:
+    get:
+      summary: Get Project by Id.
+      operationId: getProjectByIdService
+      tags:
+        - Projects
+      parameters:
+        - $ref: "#/components/parameters/ProjectId"
+      responses:
+        "200":
+          description: Listed the Project successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Project not found
+    put:
+      summary: Update Project by Id.
+      operationId: updateProjectService
+      tags:
+        - Projects
+      parameters:
+        - $ref: "#/components/parameters/ProjectId"
+      requestBody:
+        description: Project update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Projects"
+      responses:
+        "200":
+          description: Project updated  successfully.
+        "404":
+          description: Project not found
+    delete:
+      summary: Delete a Project by Id.
+      operationId: deleteProjectService
+      tags:
+        - Projects
+      parameters:
+        - $ref: "#/components/parameters/ProjectId"
+      responses:
+        "200":
+          description: Project deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Project not found
+  /project/tasks:
+    get:
+      summary: List all the tasks.
+      operationId: getAllTasksService
+      tags:
+        - Tasks
+      responses:
+        "200":
+          description: listed the all tasks successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new task.
+      operationId: createTaskService
+      tags:
+        - Tasks
+      requestBody:
+        description: Add new Task details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Tasks"
+      responses:
+        "201":
+          description: Task created successfully
+        "400":
+          description: Invalid input
+  /project/tasks/{taskId}:
+    get:
+      summary: Get Task by Id.
+      operationId: getTaskByIdService
+      tags:
+        - Tasks
+      parameters:
+        - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          description: Listed the Task successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Task not found
+    put:
+      summary: Update Task by Id.
+      operationId: updateTaskService
+      tags:
+        - Tasks
+      parameters:
+        - $ref: "#/components/parameters/TaskId"
+      requestBody:
+        description: Task update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Tasks"
+      responses:
+        "200":
+          description: Task updated  successfully.
+        "404":
+          description: Task not found
+    delete:
+      summary: Delete a Task by Id.
+      operationId: deleteTaskService
+      tags:
+        - Tasks
+      parameters:
+        - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          description: Task deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Task not found
+  /project/tasks/employee/{employeeId}:
+    get:
+      summary: Get Assigned Task by employeeId.
+      operationId: getTaskByEmployeeIdService
+      tags:
+        - Tasks
+      parameters:
+        - $ref: "#/components/parameters/TaskEmployeeId"
+      responses:
+        "200":
+          description: Listed employee task successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Employee task not found
+  /leave/types:
+    get:
+      summary: List all leavetypes.
+      operationId: getAllLeaveTypesService
+      tags:
+        - LeaveTypes
+      responses:
+        "200":
+          description: listed the all leavetypes successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new leavetype.
+      operationId: createLeaveTypeService
+      tags:
+        - LeaveTypes
+      requestBody:
+        description: Add new leavetype details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaveTypes"
+      responses:
+        "201":
+          description: Leavetype created successfully
+        "400":
+          description: Invalid input
+        "409":
+          description: Leavetype is already exists
+  /leave/types/{typeId}:
+    get:
+      summary: Get Leavetype by Id.
+      operationId: getLeaveTypeByIdService
+      tags:
+        - LeaveTypes
+      parameters:
+        - $ref: "#/components/parameters/LeaveTypeId"
+      responses:
+        "200":
+          description: Listed the leavetype successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Leavetype not found
+    put:
+      summary: Update leavetype by Id.
+      operationId: updateLeaveTypeService
+      tags:
+        - LeaveTypes
+      parameters:
+        - $ref: "#/components/parameters/LeaveTypeId"
+      requestBody:
+        description: Leavetype update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaveTypes"
+      responses:
+        "200":
+          description: leavetype updated  successfully.
+        "404":
+          description: Leavetype not found
+    delete:
+      summary: Delete a leavetype by Id.
+      operationId: deleteLeaveTypeService
+      tags:
+        - LeaveTypes
+      parameters:
+        - $ref: "#/components/parameters/LeaveTypeId"
+      responses:
+        "200":
+          description: Leavetype deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Leavetype not found
+  /employee/leave:
+    get:
+      summary: List all leave for employees.
+      operationId: getAllLeaveService
+      tags:
+        - Leaves
+      parameters:
+        - $ref: "#/components/parameters/LeaveEmployeeId"
+      responses:
+        "200":
+          description: listed the all leaves successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new leave.
+      operationId: createLeaveService
+      tags:
+        - Leaves
+      requestBody:
+        description: Add new leave details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Leaves"
+      responses:
+        "201":
+          description: Leave created successfully
+        "400":
+          description: Invalid input
+  /employee/leave/{leaveId}:
+    get:
+      summary: Get Leave by Id.
+      operationId: getLeaveByIdService
+      tags:
+        - Leaves
+      parameters:
+        - $ref: "#/components/parameters/LeaveId"
+      responses:
+        "200":
+          description: Listed the leave successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Leave not found
+    put:
+      summary: Update leave by Id.
+      operationId: updateLeaveService
+      tags:
+        - Leaves
+      parameters:
+        - $ref: "#/components/parameters/LeaveId"
+      requestBody:
+        description: Leave update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Leaves"
+      responses:
+        "200":
+          description: leave updated  successfully.
+        "404":
+          description: Leave not found
+    delete:
+      summary: Delete a leave by Id.
+      operationId: deleteLeaveService
+      tags:
+        - Leaves
+      parameters:
+        - $ref: "#/components/parameters/LeaveId"
+      responses:
+        "200":
+          description: Leave deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Leave not found
+  /holidays:
+    get:
+      summary: List all holidays.
+      operationId: getAllHolidaysService
+      tags:
+        - Holidays
+      responses:
+        "200":
+          description: listed the all holidays successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new holiday.
+      operationId: createHolidayService
+      tags:
+        - Holidays
+      requestBody:
+        description: Add new holiday details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Holidays"
+      responses:
+        "201":
+          description: Holiday created successfully
+        "400":
+          description: Invalid input
+  /holidays/{holidayId}:
+    get:
+      summary: Get holiday by Id.
+      operationId: getHolidayByIdService
+      tags:
+        - Holidays
+      parameters:
+        - $ref: "#/components/parameters/HolidayId"
+      responses:
+        "200":
+          description: Listed the holiday successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Holiday not found
+    put:
+      summary: Update holiday by Id.
+      operationId: updateHolidayService
+      tags:
+        - Holidays
+      parameters:
+        - $ref: "#/components/parameters/HolidayId"
+      requestBody:
+        description: Holiday update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Holidays"
+      responses:
+        "200":
+          description: Holiday updated  successfully.
+        "404":
+          description: Holiday not found
+    delete:
+      summary: Delete a holiday by Id.
+      operationId: deleteHolidayService
+      tags:
+        - Holidays
+      parameters:
+        - $ref: "#/components/parameters/HolidayId"
+      responses:
+        "200":
+          description: Holiday deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Holiday not found
+  /attendance:
+    get:
+      summary: List all records.
+      operationId: getAllRecordService
+      tags:
+        - AttendanceRecords
+      parameters:
+        - $ref: "#/components/parameters/AttendanceEmployeeId"
+      responses:
+        "200":
+          description: listed the all records successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Record Not Found
+    post:
+      summary: Create a new record.
+      operationId: createNewRecordService
+      tags:
+        - AttendanceRecords
+      requestBody:
+        description: Add new record details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AttendanceRecords"
+      responses:
+        "201":
+          description: Record created successfully
+        "400":
+          description: Invalid input
+  /attendance/{recordId}:
+    get:
+      summary: Get record by Id.
+      operationId: getRecordByIdService
+      tags:
+        - AttendanceRecords
+      parameters:
+        - $ref: "#/components/parameters/AttendanceRecordId"
+      responses:
+        "200":
+          description: Listed the record successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Record not found
+    put:
+      summary: Update record by Id.
+      operationId: updateRecordService
+      tags:
+        - AttendanceRecords
+      parameters:
+        - $ref: "#/components/parameters/AttendanceRecordId"
+      requestBody:
+        description: Record update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AttendanceRecords"
+      responses:
+        "200":
+          description: Record updated  successfully.
+        "404":
+          description: Record not found
+    delete:
+      summary: Delete a record by Id.
+      operationId: deleteRecordService
+      tags:
+        - AttendanceRecords
+      parameters:
+        - $ref: "#/components/parameters/AttendanceRecordId"
+      responses:
+        "200":
+          description: Record deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Record not found
+  /document/upload:
+    post:
+      summary: Upload file.
+      operationId: uploadFileService
+      tags:
+        - Documents
+      requestBody:
+        description: Upload file.
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Documents"
+      responses:
+        "201":
+          description: File uploaded successfully
+        "400":
+          description: Invalid input
+  /document/download/{fileName}:
+    get:
+      summary: Get file by fileName.
+      operationId: downloadFileService
+      tags:
+        - Documents
+      parameters:
+        - $ref: "#/components/parameters/Document"
+      responses:
+        "200":
+          description: file downloaded successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: file not found
+  /sprints:
+    get:
+      summary: List all sprints.
+      operationId: getAllSprintService
+      tags:
+        - Sprints
+      responses:
+        "200":
+          description: listed the all sprints successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Not Found
+    post:
+      summary: Create a new sprint.
+      operationId: createSprintService
+      tags:
+        - Sprints
+      requestBody:
+        description: Add new sprint details in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Sprints"
+      responses:
+        "201":
+          description: Sprint created successfully
+        "400":
+          description: Invalid input
+  /sprints/{sprintId}:
+    get:
+      summary: Get sprint by Id.
+      operationId: getSprintByIdService
+      tags:
+        - Sprints
+      parameters:
+        - $ref: "#/components/parameters/SprintId"
+      responses:
+        "200":
+          description: Listed the sprint successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Sprint not found
+    put:
+      summary: Update sprint by Id.
+      operationId: updateSprintService
+      tags:
+        - Sprints
+      parameters:
+        - $ref: "#/components/parameters/SprintId"
+      requestBody:
+        description: Sprint update details place here in a JSON object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Sprints"
+      responses:
+        "200":
+          description: Sprint updated  successfully.
+        "404":
+          description: Sprint not found
+    delete:
+      summary: Delete a sprint by Id.
+      operationId: deleteSprintService
+      tags:
+        - Sprints
+      parameters:
+        - $ref: "#/components/parameters/SprintId"
+      responses:
+        "200":
+          description: Sprint deleted successfully.
+        "400":
+          description: Invalid input
+        "404":
+          description: Sprint not found
+components:
+  schemas:
+    MetaDataCollections:
+      type: object
+      properties:
+        name:
+          type: string
+        collectionItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/MetaDataCollectionItems"
+      xml:
+        name: MetaDataCollections
+    MetaDataCollectionItems:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+      xml:
+        name: MetaDataCollectionItems
+    Employees:
+      type: object
+      properties:
+        empId:
+          type: string
+        isActive:
+          type: boolean
+        employmentType:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        gender:
+          type: string
+        dob:
+          type: string
+        contactNumber:
+          type: number
+        emailId:
+          type: string
+        bloodGroup:
+          type: string
+        aadhaarNumber:
+          type: string
+        panNumber:
+          type: number
+        fatherName:
+          type: string
+        motherName:
+          type: string
+        fatherContactNumber:
+          type: number
+        motherContactNumber:
+          type: number
+        religion:
+          type: string
+        community:
+          type: string
+        motherTongue:
+          type: string
+        maritalStatus:
+          type: string
+        addressLine1:
+          type: string
+        addressLine2:
+          type: string
+        city:
+          type: string
+        pincode:
+          type: number
+        department:
+          type: string
+        designation:
+          type: string
+        experiences:
+          type: array
+          items:
+            $ref: "#/components/schemas/EmployeeExperiences"
+        academicInfo:
+          type: array
+          items:
+            $ref: "#/components/schemas/EmployeeAcademicInfo"
+        dateOfJoining:
+          type: string
+        bankAccountNumber:
+          type: string
+        bankAccountHolderName:
+          type: string
+        bankAccountIFSCCode:
+          type: string
+      xml:
+        name: Employees
+    EmployeeExperiences:
+      type: object
+      properties:
+        id:
+          type: number
+        companyName:
+          type: string
+        jobTitle:
+          type: string
+        employmentType:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+      xml:
+        name: EmployeeExperiences
+    EmployeeAcademicInfo:
+      type: object
+      properties:
+        id:
+          type: number
+        courseType:
+          type: string
+        courseName:
+          type: string
+        educationalInstitution:
+          type: string
+        overallPercentage:
+          type: string
+        yearOfPassing:
+          type: string
+      xml:
+        name: EmployeeAcademicInfo
+    Projects:
+      type: object
+      properties:
+        projectId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+      xml:
+        name: Projects
+    Tasks:
+      type: object
+      properties:
+        taskId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        priority:
+          type: string
+        status:
+          type: string
+        assignedBy:
+          type: string
+        completionDate:
+          type: string
+        notes:
+          type: string
+        projectId:
+          type: string
+        employeeId:
+          type: number
+        sprintId:
+          type: string
+      xml:
+        name: Tasks
+    LeaveTypes:
+      type: object
+      properties:
+        id:
+          type: number
+        leaveType:
+          type: string
+        leaveDaysCount:
+          type: number
+      xml:
+        name: LeaveTypes
+    Leaves:
+      type: object
+      properties:
+        id:
+          type: number
+        dateTo:
+          type: string
+        dateFrom:
+          type: string
+        totalLeaveDays:
+          type: number
+        reason:
+          type: string
+        status:
+          type: string
+        remainingOfLeaveDays:
+          type: string
+        leaveTypeId:
+          type: string
+        employeeId:
+          type: string
+      xml:
+        name: Leaves
+    Holidays:
+      type: object
+      properties:
+        id:
+          type: number
+        eventDate:
+          type: string
+        eventName:
+          type: string
+        optional:
+          type: boolean
+      xml:
+        name: Holidays
+    AttendanceRecords:
+      type: object
+      properties:
+        id:
+          type: number
+        date:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        employeeId:
+          type: number
+        leaveId:
+          type: number
+      xml:
+        name: Holidays
+    Documents:
+      type: object
+      properties:
+        file: { type: string, format: binary }
+      xml:
+        name: Documents
+    Sprints:
+      type: object
+      properties:
+        startDate:
+          type: string
+        endDate:
+          type: string
+        projectId:
+          type: string
+      xml:
+        name: Sprints
+  parameters:
+    MetaDataCollectionName:
+      name: collectionName
+      in: path
+      description: Enter MetadataStaticCollection name.
+      required: true
+      schema:
+        type: string
+    EmployeeId:
+      name: empId
+      in: path
+      description: Enter Employee Id.
+      required: true
+      schema:
+        type: number
+    ProjectId:
+      name: projectId
+      in: path
+      description: Enter Project Id.
+      required: true
+      schema:
+        type: string
+    TaskId:
+      name: taskId
+      in: path
+      description: Enter Task Id.
+      required: true
+      schema:
+        type: string
+    TaskEmployeeId:
+      name: employeeId
+      in: path
+      description: Enter employee Id.
+      required: true
+      schema:
+        type: number
+    LeaveTypeId:
+      name: typeId
+      in: path
+      description: Enter leavetype Id.
+      required: true
+      schema:
+        type: number
+    LeaveId:
+      name: leaveId
+      in: path
+      description: Enter leave Id.
+      required: true
+      schema:
+        type: number
+    LeaveEmployeeId:
+      name: employeeId
+      in: query
+      description: Enter employeeId.
+      required: false
+      schema:
+        type: number
+    HolidayId:
+      name: holidayId
+      in: path
+      description: Enter holiday Id.
+      required: true
+      schema:
+        type: number
+    AttendanceRecordId:
+      name: recordId
+      in: path
+      description: Enter record Id.
+      required: true
+      schema:
+        type: number
+    AttendanceEmployeeId:
+      name: employeeId
+      in: query
+      description: Enter employeeId.
+      required: false
+      schema:
+        type: number
+    Document:
+      name: fileName
+      in: path
+      description: Enter document fileName.
+      required: true
+      schema:
+        type: string
+    Sprints:
+      name: sprint
+      in: path
+      description: Enter sprint details.
+      required: true
+      schema:
+        $ref: "#/components/schemas/Sprints"
+    SprintId:
+      name: sprintId
+      in: path
+      description: Enter sprint Id.
+      required: true
+      schema:
+        type: string

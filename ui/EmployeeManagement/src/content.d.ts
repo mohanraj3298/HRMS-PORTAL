@@ -1,0 +1,17 @@
+declare module "Dashboard/msalConfig";
+declare module "Dashboard/appData";
+declare module "Dashboard/layout";
+declare module "Dashboard/lazyGrid";
+declare module "Dashboard/sidebarLayout";
+declare module "Dashboard/apiClient";
+declare module "Dashboard/formField";
+declare module "Dashboard/toast";
+declare module "Dashboard/ToggleSwitch";
+declare module "Dashboard/fieldArray";
+declare module "Dashboard/documentApi";
+declare module "Dashboard/environmentalVariable";
+declare module "Dashboard/fileValidator";
+declare module "Dashboard/i18n";
+declare module "Dashboard/confirmationDialog";
+declare module "AttendanceManagement/AttendanceHooks";
+declare module "Dashboard/enums";

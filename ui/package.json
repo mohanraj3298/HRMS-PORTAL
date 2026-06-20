@@ -1,0 +1,22 @@
+{
+  "name": "ui",
+  "private": true,
+  "workspaces": [
+    "Dashboard",
+    "EmployeeManagement",
+    "AttendanceManagement",
+    "LeaveManagement",
+    "ProjectManagement"
+  ],
+  "scripts": {
+    "start:Dashboard": "cd Dashboard && npm start",
+    "start:EmployeeManagement": "cd EmployeeManagement && npm start",
+    "start:AttendanceManagement": "cd AttendanceManagement && npm start",
+    "start:LeaveManagement": "cd LeaveManagement && npm start",
+    "start:ProjectManagement": "cd ProjectManagement && npm start",
+    "start": "concurrently \"npm run start:Dashboard\" \"npm run start:EmployeeManagement\" \"npm run start:AttendanceManagement\" \"npm run start:LeaveManagement\" \"npm run start:ProjectManagement\""
+  },
+  "devDependencies": {
+    "concurrently": "^6.2.1"
+  }
+}

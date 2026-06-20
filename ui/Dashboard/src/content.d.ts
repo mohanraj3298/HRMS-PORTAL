@@ -1,0 +1,11 @@
+declare module "EmployeeManagement/EmployeePage";
+declare module "ProjectManagement/projects";
+declare module "ProjectManagement/tasks";
+declare module "LeaveManagement/holiday";
+declare module "LeaveManagement/leavetype";
+declare module "LeaveManagement/leave";
+declare module "EmployeeManagement/EmployeeApi";
+declare module "AttendanceManagement/AttendancePage";
+declare module "EmployeeManagement/ProfilePhotoUrl";
+declare module "EmployeeManagement/MetaDataPage";
+declare module "ProjectManagement/timeSheets";
